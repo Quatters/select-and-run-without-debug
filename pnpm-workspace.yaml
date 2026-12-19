@@ -1,3 +1,9 @@
 allowBuilds:
   "@vscode/vsce-sign": true
   esbuild: true
+
+# @vscode/test-cli 0.0.16 depends on mocha 12, which requires Node 20.19+ to load
+# ES modules via require(). The extension host of VS Code 1.90, the minimum version
+# in engines.vscode, runs Node 20.9, so keep mocha 11 until that minimum moves on.
+overrides:
+  mocha: ^11.8.0
